@@ -615,3 +615,44 @@ document.addEventListener("keydown", function (event) {
     }
 
 });
+// OPEN RESUME MODAL
+function openResumeModal() {
+    const modal = document.getElementById('resumeModal');
+    if (modal) {
+        modal.classList.add('show');
+        document.body.style.overflow = 'hidden'; // Page scroll pause karne ke liye
+    }
+}
+
+// CLOSE RESUME MODAL
+function closeResumeModal() {
+    const modal = document.getElementById('resumeModal');
+    if (modal) {
+        modal.classList.remove('show');
+        document.body.style.overflow = 'auto'; // Page scroll resume karne ke liye
+    }
+}
+
+// Close popup when clicking on dark backdrop outside container
+window.addEventListener('click', function(e) {
+    const modal = document.getElementById('resumeModal');
+    if (e.target === modal) {
+        closeResumeModal();
+    }
+});
+function sendToWhatsApp(event) {
+    event.preventDefault();
+
+    const phoneNumber = "923700314065";
+
+    const name = document.getElementById("waName").value.trim();
+    const subject = document.getElementById("waSubject").value.trim();
+    const message = document.getElementById("waMessage").value.trim();
+
+    const fullText = `*Hi Asif, New Inquiry from Portfolio!* 🚀\n\n` +
+                     `*Name:* ${name}\n` +
+                     `*Subject:* ${subject}\n` +
+                     `*Message:* ${message}`;
+
+    window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(fullText)}`, "_blank");
+}

@@ -220,31 +220,17 @@
 
 
         <div class="hero-buttons">
-
-            <a
-                href="#projects"
-                class="btn primary-btn"
-            >
-
-                My Projects
-
-                <i class="fa-solid fa-arrow-right"></i>
-
-            </a>
-
-
-            <a
-                href="#contact"
-                class="btn outline-btn"
-            >
-
-                Contact Me
-
-                <i class="fa-regular fa-paper-plane"></i>
-
-            </a>
-
-        </div>
+    <a href="#projects" class="btn primary-btn">
+        My Projects <i class="fa-solid fa-arrow-right"></i>
+    </a>
+    <a href="#contact" class="btn outline-btn">
+        <i class="fa-solid fa-paper-plane"></i> Contact Me
+    </a>
+    <!-- Sirf ek Clean Resume Button -->
+    <button onclick="openResumeModal()" class="btn outline-btn">
+        <i class="fa-solid fa-file-lines"></i> View Resume
+    </button>
+</div>
 
 
         <!-- SOCIAL LINKS -->
@@ -1357,161 +1343,69 @@
      CONTACT
 ===================================================== -->
 
-<section
-    id="contact"
-    class="section reveal"
->
+<section id="contact" class="section">
+    <div class="contact-card-wrapper reveal">
+        <!-- Background Glow FX -->
+        <div class="contact-bg-glow"></div>
 
-    <div class="contact-box">
-
-        <div class="section-label">
-            CONTACT
+        <div class="contact-tagline">
+            <i class="fa-solid fa-bolt"></i> GET IN TOUCH
         </div>
+        <h2>Let’s build something <span>great.</span></h2>
+        <p class="contact-subtext">Have an idea, project, or opportunity? Send a direct message straight to my WhatsApp!</p>
 
-
-        <h2>
-            Let's build something <span>great.</span>
-        </h2>
-
-
-        <p>
-
-            Have an idea, project or opportunity?
-            Feel free to get in touch.
-
-        </p>
-
-
-        <div class="contact-info-grid">
-
-
-            <!-- EMAIL -->
-
-            <div class="contact-info">
-
-                <i class="fa-regular fa-envelope"></i>
-
-
-                <div>
-
-                    <small>
-                        Email
-                    </small>
-
-
-                    <a
-                        href="mailto:asifnawaz0631@gmail.com"
-                    >
-
-                        asifnawaz0631@gmail.com
-
-                    </a>
-
+        <!-- Glassmorphic WhatsApp Form -->
+        <form class="contact-form" onsubmit="sendToWhatsApp(event)">
+            <div class="form-row">
+                <div class="input-group">
+                    <i class="fa-regular fa-user"></i>
+                    <input type="text" id="waName" placeholder="Your Name" required />
                 </div>
-
+                <div class="input-group">
+                    <i class="fa-solid fa-paperclip"></i>
+                    <input type="text" id="waSubject" placeholder="Subject / Project" required />
+                </div>
             </div>
 
-
-
-            <!-- PHONE -->
-
-            <div class="contact-info">
-
-                <i class="fa-solid fa-phone"></i>
-
-
-                <div>
-
-                    <small>
-                        Phone
-                    </small>
-
-
-                    <a href="tel:+923700314065">
-                        +92 370 0314065
-                    </a>
-
-                </div>
-
+            <div class="input-group textarea-group">
+                <i class="fa-regular fa-comment-dots"></i>
+                <textarea id="waMessage" rows="4" placeholder="Write your message here..." required></textarea>
             </div>
 
+            <button type="submit" class="wa-premium-btn">
+                <span>Send via WhatsApp</span>
+                <i class="fa-brands fa-whatsapp"></i>
+            </button>
+        </form>
 
-
-            <!-- LOCATION -->
-
-            <div class="contact-info">
-
-                <i class="fa-solid fa-location-dot"></i>
-
-
-                <div>
-
-                    <small>
-                        Location
-                    </small>
-
-
-                    <span>
-                        Lahore, Pakistan
-                    </span>
-
+        <!-- Glass Detail Cards -->
+        <div class="contact-details-grid">
+            <div class="contact-detail-card">
+                <div class="card-icon"><i class="fa-regular fa-envelope"></i></div>
+                <div class="card-info">
+                    <small>Email</small>
+                    <a href="mailto:asifnawaz0631@gmail.com">asifnawaz0631@gmail.com</a>
                 </div>
-
             </div>
 
+            <div class="contact-detail-card">
+                <div class="card-icon"><i class="fa-solid fa-phone"></i></div>
+                <div class="card-info">
+                    <small>Phone</small>
+                    <a href="tel:+923700314065">+92 370 0314065</a>
+                </div>
+            </div>
+
+            <div class="contact-detail-card">
+                <div class="card-icon"><i class="fa-solid fa-location-dot"></i></div>
+                <div class="card-info">
+                    <small>Location</small>
+                    <span>Lahore, Pakistan</span>
+                </div>
+            </div>
         </div>
-
-
-
-        <!-- CONTACT BUTTONS -->
-
-        <div class="contact-buttons">
-
-            <a
-                href="mailto:asifnawaz0631@gmail.com"
-                class="btn primary-btn"
-            >
-
-                <i class="fa-regular fa-envelope"></i>
-
-                Email Me
-
-            </a>
-
-
-            <a
-                href="https://www.linkedin.com/in/asif-nawaz-9073853b3/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn outline-btn"
-            >
-
-                <i class="fa-brands fa-linkedin-in"></i>
-
-                LinkedIn
-
-            </a>
-
-
-            <a
-                href="https://github.com/Asifnawaz89-lab"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn outline-btn"
-            >
-
-                <i class="fa-brands fa-github"></i>
-
-                GitHub
-
-            </a>
-
-        </div>
-
     </div>
-
 </section>
-
 
 
 <!-- =====================================================
@@ -1643,6 +1537,27 @@
 ===================================================== -->
 
 <script src="script.js"></script>
+
+<!-- RESUME POPUP MODAL -->
+<div id="resumeModal" class="resume-modal">
+    <div class="resume-modal-content">
+        <div class="resume-modal-header">
+            <h3><i class="fa-solid fa-file-lines"></i> Asif Nawaz — Resume</h3>
+            <div class="resume-modal-actions">
+                <!-- Modal ke andar Download Button -->
+                <a href="resume.jpg" download="Asif_Nawaz_Resume.jpg" class="modal-download-btn">
+                    <i class="fa-solid fa-download"></i> Download
+                </a>
+                <button class="resume-close-btn" onclick="closeResumeModal()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+        <div class="resume-modal-body">
+            <img src="resume.jpg" alt="Asif Nawaz Resume" />
+        </div>
+    </div>
+</div>
 
 
 </body>
